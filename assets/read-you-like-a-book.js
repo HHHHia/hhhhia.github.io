@@ -151,8 +151,9 @@
       if (stats.hits[k] > stats.hits[chosen]) chosen = k;
     }
 
+    var played = MOVES[move];
     var machine = BEATS[MOVES[guesses[chosen].guess]];
-    var outcome = machine === move ? "draw" : (BEATS[machine] === move ? "win" : "lose");
+    var outcome = machine === played ? "draw" : (BEATS[machine] === played ? "win" : "lose");
 
     p.c[move] += 1;
     if (p.last >= 0) {
