@@ -405,6 +405,9 @@
     cursor:pointer;
   }
   .play__close:hover{border-color:var(--neon);color:#fff}
+  .play__tools{display:flex;align-items:center;gap:10px}
+  .lang--play{text-transform:none;letter-spacing:.02em;background:rgba(255,255,255,.06)}
+  .lang--play .lang__btn{font-size:11px;padding:4px 9px}
   .play__body{padding:clamp(16px,3vw,24px);overflow-y:auto}
 
   /* ---------- game ---------- */
@@ -642,7 +645,13 @@
   <div class="play__panel" role="dialog" aria-modal="true" aria-labelledby="play-title">
     <div class="play__bar">
       <span id="play-title">Read You Like a Book</span>
-      <button class="play__close" type="button" data-play-close>Esc</button>
+      <div class="play__tools">
+        <div class="lang lang--play" role="group" aria-label="Language / 語言">
+          <button class="lang__btn is-on" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang__btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <button class="play__close" type="button" data-play-close>Esc</button>
+      </div>
     </div>
     <div class="play__body" id="play-body"></div>
   </div>

@@ -330,6 +330,16 @@
       return fmt(TEXT[lang][key] || key, vars || {});
     }
 
+    /* Rebuilt from the move indexes every render, so switching language
+     * while the modal is open re-localises the last result line too. */
+    function resultText(r) {
+      var lang = getLang() === "zh" ? "zh" : "en";
+      var label = r.outcome === "win" ? t("result") : (r.outcome === "draw" ? t("draw") : t("lose"));
+      return t("you") + ": " + MOVE_LABEL[lang][MOVES[r.player]] +
+        "  ·  " + t("machine") + ": " + MOVE_LABEL[lang][r.machine] +
+        "  ·  " + label;
+    }
+
     function esc(s) {
       return String(s).replace(/[&<>"']/g, function (ch) {
         return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
@@ -402,8 +412,8 @@
             '<button class="game__move" data-move="P"><b>' + esc(t("paper")) + "</b><span>P</span></button>" +
             '<button class="game__move" data-move="S"><b>' + esc(t("scissors")) + "</b><span>S</span></button>" +
           "</div>" +
-          '<p class="game__result' + (state.lastResultClass || "") + '" id="rps-result">' +
-            (state.lastResult ? esc(state.lastResult) : esc(t("yourMove")) + "…") +
+          '<p class="game__result' + (state.lastRound ? " is-" + state.lastRound.outcome : "") + '" id="rps-result">' +
+            (state.lastRound ? esc(resultText(state.lastRound)) : esc(t("yourMove")) + "…") +
           "</p>" +
           '<h4 class="game__sub">' + esc(t("models")) + "</h4>" +
           '<table class="game__table">' +
@@ -464,8 +474,7 @@
         round: 1,
         stats: { hits: zeros(5), attempts: zeros(5), wins: 0, draws: 0, losses: 0 },
         memory: memoryRounds,
-        lastResult: "",
-        lastResultClass: ""
+        lastRound: null
       };
       renderGame(buildRound(), memoryRounds);
     }
@@ -490,18 +499,11 @@
       if (round.outcome === "win") state.stats.wins += 1;
       else if (round.outcome === "draw") state.stats.draws += 1;
       else state.stats.losses += 1;
+      state.lastRound = { player: round.player, machine: round.machine, outcome: round.outcome };
 
       var result = root.querySelector("#rps-result");
       if (result) {
-        var label = round.outcome === "win" ? t("result") : (round.outcome === "draw" ? t("draw") : t("lose"));
-        var lang = getLang() === "zh" ? "zh" : "en";
-        var line =
-          t("you") + ": " + MOVE_LABEL[lang][MOVES[round.player]] +
-          "  ·  " + t("machine") + ": " + MOVE_LABEL[lang][round.machine] +
-          "  ·  " + label;
-        state.lastResult = line;
-        state.lastResultClass = " is-" + round.outcome;
-        result.textContent = line;
+        result.textContent = resultText(state.lastRound);
         result.className = "game__result is-" + round.outcome;
       }
 
