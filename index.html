@@ -2,832 +2,130 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parco Lee — cybersecurity student, game maker</title>
-<meta name="description" content="Parco Lee — BSc Cybersecurity student at City University of Hong Kong. I build small games and the tools around them.">
-<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parco Lee</title>
+<meta name="description" content="Parco Lee — cybersecurity student and game maker. Click the eye to see the projects.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050403">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050403'/%3E%3Cpath d='M3 16C8 8 24 8 29 16C24 24 8 24 3 16z' fill='none' stroke='%23efe9dc' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffb055'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23050403'/%3E%3C/svg%3E">
 <style>
-  :root{
-    --void:#07070b;
-    --void-2:#0c0c13;
-    --neon:#22d3ee;
-    --neon-2:#f472b6;
-    --paper:#f4f4f6;
-    --card:#ffffff;
-    --ink:#111117;
-    --ink-2:#3d3d47;
-    --muted:#61616d;
-    --line:#e3e3ea;
-    --neon-ink:#0e7490;
-    --radius:16px;
-    --mono:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",monospace;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  :root {
+    --ink: #050403;
+    --light: #efe9dc;
+    --amber: #ffb561;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    -webkit-font-smoothing:antialiased;
-    line-height:1.6;
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--ink); }
+  body {
+    margin: 0;
+    color: var(--light);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
-  a{color:inherit}
-  ::selection{background:rgba(34,211,238,.35)}
-
-  /* ---------- hero ---------- */
-  .hero{
-    position:relative;
-    overflow:hidden;
-    background:
-      radial-gradient(58% 68% at 18% -6%, rgba(34,211,238,.17), transparent 62%),
-      radial-gradient(46% 56% at 88% 8%, rgba(244,114,182,.14), transparent 64%),
-      var(--void);
-    color:#eef9fb;
-    padding:0 clamp(20px,5vw,64px) clamp(64px,9vw,110px);
-    min-height:min(82vh,760px);
-    display:flex;
-    flex-direction:column;
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--ink);
   }
-  .hero::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background-image:
-      linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
-    background-size:52px 52px;
-    -webkit-mask-image:radial-gradient(72% 78% at 30% 30%, #000 30%, transparent 100%);
-    mask-image:radial-gradient(72% 78% at 30% 30%, #000 30%, transparent 100%);
-    pointer-events:none;
+  .rain {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: .6;
+    transition: opacity .9s ease;
   }
-  .hero::after{
-    content:"";
-    position:absolute;
-    left:0;right:0;bottom:0;
-    height:1px;
-    background:linear-gradient(90deg, transparent, rgba(34,211,238,.6), rgba(244,114,182,.45), transparent);
-    pointer-events:none;
+  .veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 42% 48% at 50% 52%, rgba(5, 4, 3, .94) 0%, rgba(5, 4, 3, .75) 40%, rgba(5, 4, 3, .22) 75%, rgba(5, 4, 3, 0) 100%);
+    transition: opacity .9s ease;
   }
-  .nav{
-    position:relative;
-    z-index:2;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:22px 0;
-    font-family:var(--mono);
-    font-size:13px;
+  #eye {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
-  .nav__mark{
-    letter-spacing:.04em;
-    color:#d8f6fb;
-    opacity:.9;
+  .enter {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    color: var(--light);
+    text-decoration: none;
+    cursor: pointer;
   }
-  .nav__dot{color:var(--neon)}
-  .lang{
-    display:flex;
-    gap:2px;
-    padding:3px;
-    border:1px solid rgba(255,255,255,.16);
-    border-radius:999px;
-    background:rgba(255,255,255,.04);
+  .enter:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: -10px;
   }
-  .lang__btn{
-    appearance:none;
-    border:0;
-    background:transparent;
-    color:#a9b8bd;
-    font:inherit;
-    font-size:12px;
-    padding:5px 11px;
-    border-radius:999px;
-    cursor:pointer;
-    transition:color .18s ease, background-color .18s ease;
+  .brand {
+    position: absolute;
+    top: clamp(22px, 4.2vw, 52px);
+    left: clamp(22px, 4.5vw, 64px);
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: .005em;
+    transition: color .22s ease, opacity .3s ease;
   }
-  .lang__btn:hover{color:#eef9fb}
-  .lang__btn.is-on{
-    background:rgba(34,211,238,.16);
-    color:#bff5ff;
-    box-shadow:inset 0 0 0 1px rgba(34,211,238,.45);
+  .enter:hover .brand { color: var(--amber); }
+  html.is-diving .brand { opacity: 0; }
+  .fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: grid;
+    place-content: center;
+    gap: 12px;
+    padding: 28px;
+    background: var(--ink);
+    color: var(--light);
+    text-align: center;
+    font: 0.9rem/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace;
   }
-  .hero__body{
-    position:relative;
-    z-index:2;
-    margin-top:auto;
-    padding-top:clamp(40px,7vw,72px);
-    max-width:900px;
-  }
-  .kicker{
-    margin:0 0 18px;
-    font-family:var(--mono);
-    font-size:12px;
-    letter-spacing:.26em;
-    text-transform:uppercase;
-    color:var(--neon);
-  }
-  .kicker::after{
-    content:"";
-    display:inline-block;
-    width:.55em;height:1em;
-    margin-left:.5em;
-    vertical-align:-.14em;
-    background:var(--neon);
-    animation:blink 1.15s steps(1,end) infinite;
-  }
-  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-  .name{
-    margin:0;
-    font-size:clamp(3.4rem,11vw,7.5rem);
-    line-height:.94;
-    letter-spacing:-.045em;
-    font-weight:800;
-    color:#f4fdff;
-    text-shadow:0 0 26px rgba(34,211,238,.42), 0 0 74px rgba(34,211,238,.18);
-  }
-  .tagline{
-    margin:22px 0 0;
-    font-size:clamp(1rem,2vw,1.22rem);
-    color:#c5d6da;
-    max-width:38ch;
-  }
-  .edu{
-    margin:16px 0 0;
-    font-family:var(--mono);
-    font-size:13px;
-    color:#8fa3a8;
-  }
-  .edu::before{content:"▸ ";color:var(--neon-2)}
-  .hero__links{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-top:34px;
-  }
-  .btn{
-    display:inline-block;
-    font-family:var(--mono);
-    font-size:13px;
-    text-decoration:none;
-    padding:11px 20px;
-    border-radius:10px;
-    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease;
-  }
-  .btn--ghost{
-    color:#d9fbff;
-    border:1px solid rgba(34,211,238,.55);
-    box-shadow:0 0 0 1px rgba(34,211,238,.08), 0 10px 34px -18px rgba(34,211,238,.85);
-  }
-  .btn--ghost:hover{
-    transform:translateY(-2px);
-    border-color:var(--neon);
-    box-shadow:0 0 0 1px rgba(34,211,238,.35), 0 14px 40px -16px rgba(34,211,238,.95);
-  }
-  .btn--line{
-    color:#9fb0b5;
-    border:1px solid transparent;
-    border-bottom-color:rgba(255,255,255,.22);
-    border-radius:0;
-    padding-left:2px;padding-right:2px;
-  }
-  .btn--line:hover{color:#eef9fb;border-bottom-color:var(--neon-2)}
-
-  /* ---------- sections ---------- */
-  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
-  .section{padding:clamp(56px,8vw,96px) 0}
-  .section--alt{border-top:1px solid var(--line);background:#efeff3}
-  .sec-kicker{
-    margin:0 0 10px;
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:.24em;
-    text-transform:uppercase;
-    color:var(--neon-ink);
-  }
-  .sec-title{
-    margin:0 0 clamp(28px,4vw,42px);
-    font-size:clamp(1.7rem,3.6vw,2.4rem);
-    letter-spacing:-.02em;
-    line-height:1.15;
-  }
-  /* ---------- project deck ---------- */
-  .deck-wrap{position:relative;border-top:1px solid var(--line)}
-  .deck{
-    height:100svh;
-    overflow-y:auto;
-    scroll-snap-type:y mandatory;
-  }
-  .slide{
-    position:relative;
-    height:100svh;
-    scroll-snap-align:start;
-    scroll-snap-stop:always;
-    display:flex;
-    align-items:center;
-    overflow:hidden;
-    border-bottom:1px solid var(--line);
-  }
-  .slide:nth-child(even){background:#edeef2}
-  .slide__inner{
-    position:relative;
-    z-index:2;
-    width:min(1080px,100%);
-    margin:0 auto;
-    padding:clamp(36px,7vh,88px) clamp(24px,6vw,64px);
-  }
-  .slide__kicker{
-    margin:0 0 14px;
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:.24em;
-    text-transform:uppercase;
-    color:var(--neon-ink);
-  }
-  .slide__title{
-    margin:0 0 18px;
-    font-size:clamp(2.1rem,5.6vw,4rem);
-    line-height:1.02;
-    letter-spacing:-.035em;
-  }
-  .slide__desc{
-    margin:0;
-    max-width:54ch;
-    color:var(--ink-2);
-    font-size:clamp(1rem,1.3vw,1.1rem);
-  }
-  .slide__actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    align-items:center;
-    margin-top:clamp(24px,4vh,36px);
-  }
-  .slide__ghost{
-    position:absolute;
-    right:clamp(8px,3vw,48px);
-    bottom:-.14em;
-    font-size:clamp(7rem,24vw,20rem);
-    font-weight:800;
-    line-height:.8;
-    letter-spacing:-.06em;
-    color:rgba(14,116,144,.07);
-    pointer-events:none;
-    user-select:none;
-  }
-  .deck__dots{
-    position:absolute;
-    right:clamp(10px,2vw,26px);
-    top:50%;
-    transform:translateY(-50%);
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    z-index:4;
-  }
-  .deck__dot{
-    width:9px;height:9px;
-    padding:0;
-    border-radius:50%;
-    border:1px solid rgba(14,116,144,.45);
-    background:transparent;
-    cursor:pointer;
-    transition:background-color .18s ease, box-shadow .18s ease, transform .18s ease;
-  }
-  .deck__dot:hover{transform:scale(1.25);border-color:var(--neon-ink)}
-  .deck__dot.is-on{
-    background:var(--neon-ink);
-    border-color:var(--neon-ink);
-    box-shadow:0 0 0 4px rgba(34,211,238,.2);
-  }
-  .tags{
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
-    margin:22px 0 0;
-    padding:0;
-    list-style:none;
-  }
-  .tags li{
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    color:var(--muted);
-    border:1px solid var(--line);
-    border-radius:999px;
-    padding:3px 9px;
-  }
-  .btn--play{
-    background:var(--neon-ink);
-    border:1px solid var(--neon-ink);
-    color:#fff;
-    box-shadow:0 14px 34px -20px rgba(14,116,144,.95);
-  }
-  .btn--play:hover{transform:translateY(-2px);background:#0b5b6e;border-color:#0b5b6e}
-  .btn--outline{
-    color:var(--neon-ink);
-    border:1px solid rgba(14,116,144,.42);
-  }
-  .btn--outline:hover{transform:translateY(-2px);border-color:var(--neon);color:#0b5b6e}
-  .btn--quiet{
-    color:var(--muted);
-    border:1px solid transparent;
-    border-bottom:1px solid rgba(97,97,109,.3);
-    border-radius:0;
-    padding-left:2px;
-    padding-right:2px;
-  }
-  .btn--quiet:hover{color:var(--ink);border-bottom-color:var(--neon-ink)}
-  .deck__hint{
-    position:absolute;
-    left:50%;
-    bottom:14px;
-    transform:translateX(-50%);
-    font-family:var(--mono);
-    font-size:10.5px;
-    letter-spacing:.2em;
-    text-transform:uppercase;
-    color:rgba(97,97,109,.75);
-    z-index:4;
-    pointer-events:none;
-    animation:bob 2.6s ease-in-out infinite;
-  }
-  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
-
-  /* ---------- play overlay ---------- */
-  .play{
-    position:fixed;
-    inset:0;
-    z-index:60;
-    display:grid;
-    place-items:center;
-    padding:clamp(10px,3vw,32px);
-    background:rgba(6,6,10,.8);
-    -webkit-backdrop-filter:blur(6px);
-    backdrop-filter:blur(6px);
-  }
-  .play[hidden]{display:none}
-  .play__panel{
-    width:min(720px,100%);
-    max-height:min(90svh,880px);
-    display:flex;
-    flex-direction:column;
-    background:#0a0a12;
-    color:#e6f6f9;
-    border:1px solid rgba(34,211,238,.35);
-    border-radius:16px;
-    box-shadow:0 40px 120px -50px rgba(34,211,238,.85);
-    overflow:hidden;
-  }
-  .play__bar{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    padding:12px 16px;
-    border-bottom:1px solid rgba(255,255,255,.09);
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-    color:#9fd8e2;
-  }
-  .play__close{
-    appearance:none;
-    font:inherit;
-    letter-spacing:.08em;
-    background:transparent;
-    border:1px solid rgba(255,255,255,.18);
-    border-radius:8px;
-    color:#cfe9ee;
-    padding:4px 10px;
-    cursor:pointer;
-  }
-  .play__close:hover{border-color:var(--neon);color:#fff}
-  .play__tools{display:flex;align-items:center;gap:10px}
-  .lang--play{text-transform:none;letter-spacing:.02em;background:rgba(255,255,255,.06)}
-  .lang--play .lang__btn{font-size:11px;padding:4px 9px}
-  .play__body{padding:clamp(16px,3vw,24px);overflow-y:auto}
-
-  /* ---------- game ---------- */
-  .game{font-family:var(--mono);font-size:13px;color:#dceef2}
-  .game__lead{margin:0 0 12px;font-family:var(--sans);font-size:1.1rem;color:#eef9fb}
-  .game__form{display:flex;flex-wrap:wrap;gap:8px}
-  .game__input{
-    flex:1 1 200px;
-    min-width:0;
-    font:inherit;
-    background:rgba(255,255,255,.05);
-    border:1px solid rgba(255,255,255,.18);
-    border-radius:9px;
-    padding:10px 12px;
-    color:#eef9fb;
-  }
-  .game__input:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(34,211,238,.16)}
-  .game__btn{
-    appearance:none;
-    font:inherit;
-    padding:10px 16px;
-    border-radius:9px;
-    background:transparent;
-    border:1px solid rgba(255,255,255,.22);
-    color:#dceef2;
-    cursor:pointer;
-    transition:transform .15s ease, border-color .15s ease, background-color .15s ease;
-  }
-  .game__btn:hover{border-color:var(--neon);color:#fff;transform:translateY(-1px)}
-  .game__btn--go{background:var(--neon);border-color:var(--neon);color:#04141a;font-weight:700}
-  .game__btn--go:hover{background:#7ce6f7;color:#04141a}
-  .game__hint{margin:10px 0 0;font-size:11.5px;color:#7f9aa1}
-  .game__sub{margin:22px 0 10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--neon)}
-  .game__board{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-  .game__board li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
-  .game__rank{width:1.4em;color:#6e8b92}
-  .game__who{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .game__num{color:#bff5ff}
-  .game__board .game__empty{color:#6e8b92;border:0;display:block}
-  .game__meta{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8fb4bb}
-  .game__memory{margin:10px 0 0;font-size:11px;color:var(--neon-2)}
-  .game__stage{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 12px}
-  .game__move{
-    appearance:none;
-    font:inherit;
-    cursor:pointer;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:2px;
-    padding:16px 8px;
-    border-radius:12px;
-    border:1px solid rgba(34,211,238,.35);
-    background:rgba(34,211,238,.06);
-    color:#e8fbff;
-    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-  }
-  .game__move b{font-family:var(--sans);font-size:15px;font-weight:600}
-  .game__move span{font-size:11px;letter-spacing:.2em;color:#7fb8c2}
-  .game__move:hover:not(:disabled){transform:translateY(-2px);border-color:var(--neon);box-shadow:0 12px 28px -18px var(--neon)}
-  .game__move:disabled{opacity:.45;cursor:default}
-  .game__result{margin:0;min-height:1.4em;font-size:12px;letter-spacing:.05em;color:#9fc3c9}
-  .game__result.is-win{color:#5eead4}
-  .game__result.is-draw{color:#fbbf24}
-  .game__result.is-lose{color:#fb7185}
-  .game__table{width:100%;border-collapse:collapse;font-size:12px}
-  .game__table th{
-    padding:4px 6px;
-    text-align:left;
-    font-weight:400;
-    font-size:10.5px;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:#6e8b92;
-    border-bottom:1px solid rgba(255,255,255,.1);
-  }
-  .game__table td{padding:6px;border-bottom:1px solid rgba(255,255,255,.05)}
-  .game__table tr.is-hot td{color:#bff5ff;background:rgba(34,211,238,.07)}
-  .game__kicker{margin:0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--neon)}
-  .game__rate{margin:6px 0;font-size:clamp(2.4rem,7vw,3.4rem);letter-spacing:-.03em;color:#eafcff;text-shadow:0 0 30px rgba(34,211,238,.35)}
-  .game__verdict{margin:0 0 10px;font-size:14px;color:#cfe9ee}
-  .game__note{margin:0 0 6px;font-size:12px;color:#9fc3c9}
-  .game__actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
-  body.is-locked{overflow:hidden}
-
-  /* ---------- learn ---------- */
-  .learn{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:flex-end;
-    justify-content:space-between;
-    gap:20px;
-  }
-  .learn p{margin:0;max-width:52ch;color:var(--ink-2)}
-  .learn__link{
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--neon-ink);
-    text-decoration:none;
-    white-space:nowrap;
-    border:1px solid rgba(14,116,144,.35);
-    border-radius:10px;
-    padding:10px 16px;
-    transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;
-  }
-  .learn__link:hover{
-    transform:translateY(-2px);
-    border-color:var(--neon);
-    box-shadow:0 14px 34px -22px rgba(34,211,238,.95);
-  }
-
-  /* ---------- footer ---------- */
-  footer{
-    padding:34px clamp(20px,5vw,64px) 46px;
-    font-family:var(--mono);
-    font-size:12px;
-    color:var(--muted);
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px 22px;
-    justify-content:space-between;
-    border-top:1px solid var(--line);
-  }
-  footer a{text-decoration:none;color:var(--ink-2)}
-  footer a:hover{color:var(--neon-ink)}
-
-  :focus-visible{
-    outline:2px solid var(--neon);
-    outline-offset:3px;
-    border-radius:6px;
-  }
-  @media (max-width:560px){
-    .hero{min-height:auto;padding-bottom:64px}
-    .name{font-size:clamp(3rem,17vw,4.6rem)}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{animation:none!important;transition:none!important}
+  .fallback a { color: var(--amber); text-underline-offset: 4px; }
+  html.is-diving .rain { opacity: .18; }
+  html.is-diving .veil { opacity: 0; }
+  html.is-diving .enter { cursor: progress; }
+  @media (prefers-reduced-motion: reduce) {
+    .brand { transition: none; }
   }
 </style>
 </head>
 <body>
+<main class="stage">
+  <canvas id="rain" class="rain" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <canvas id="eye" aria-hidden="true"></canvas>
 
-<header class="hero">
-  <nav class="nav">
-    <span class="nav__mark">parco lee<span class="nav__dot">.</span></span>
-    <div class="lang" role="group" aria-label="Language / 語言">
-      <button class="lang__btn is-on" data-lang="en" aria-pressed="true">EN</button>
-      <button class="lang__btn" data-lang="zh" aria-pressed="false">中文</button>
+  <a class="enter" href="./projects/" aria-label="Parco Lee — view projects">
+    <span class="brand">Parco Lee</span>
+  </a>
+
+  <noscript>
+    <div class="fallback">
+      <p>This eye needs JavaScript to open.</p>
+      <p><a href="./projects/">See the projects →</a></p>
     </div>
-  </nav>
-
-  <div class="hero__body">
-    <p class="kicker" data-i18n="kicker">hong kong · cyber security</p>
-    <h1 class="name">Parco Lee</h1>
-    <p class="tagline" data-i18n="tagline">Cybersecurity student. I build small games and the tools around them.</p>
-    <p class="edu" data-i18n="edu">BSc Cybersecurity · City University of Hong Kong</p>
-    <div class="hero__links">
-      <a class="btn btn--ghost" href="https://github.com/HHHHia">GitHub ↗</a>
-      <a class="btn btn--line" href="#projects" data-i18n="seeProjects">See the projects</a>
-    </div>
-  </div>
-</header>
-
-<main>
-  <section class="deck-wrap" id="projects">
-    <div class="deck" id="deck" tabindex="0" role="region" aria-label="Projects / 專案">
-      <article class="slide">
-        <div class="slide__inner">
-          <p class="slide__kicker" data-i18n="s1k">01 / 03 · playable in the browser</p>
-          <h2 class="slide__title">Read You Like a Book</h2>
-          <p class="slide__desc" data-i18n="p1desc">Rock-paper-scissors against five predictors that learn your habits as you play. Pure counting, no neural nets: a fixed pattern gets read at about 99%, truly random players stay near 35%.</p>
-          <ul class="tags">
-            <li>C++</li><li>raylib</li><li>Count-based</li>
-          </ul>
-          <div class="slide__actions">
-            <button class="btn btn--play" type="button" data-open="rylab" data-i18n="play">Play</button>
-            <a class="btn btn--quiet" href="https://github.com/HHHHia/Read-You-Like-a-Book" data-i18n="source">Source ↗</a>
-          </div>
-        </div>
-        <span class="slide__ghost" aria-hidden="true">01</span>
-      </article>
-
-      <article class="slide">
-        <div class="slide__inner">
-          <p class="slide__kicker" data-i18n="s2k">02 / 03 · Windows build</p>
-          <h2 class="slide__title">OrbDuel</h2>
-          <p class="slide__desc" data-i18n="p2desc">A C++17 auto-battler with a C++ mod SDK and an in-game arena editor. Arenas, abilities and UI skins are data-driven, so new content ships without rebuilding the game.</p>
-          <ul class="tags">
-            <li>C++17</li><li>SDL2</li><li>Mod SDK</li><li>MIT</li>
-          </ul>
-          <div class="slide__actions">
-            <a class="btn btn--play" href="https://github.com/HHHHia/OrbDuel-Mod-Studio/releases/latest" data-i18n="download">Download</a>
-            <a class="btn btn--quiet" href="https://github.com/HHHHia/OrbDuel-Mod-Studio" data-i18n="source">Source ↗</a>
-          </div>
-        </div>
-        <span class="slide__ghost" aria-hidden="true">02</span>
-      </article>
-
-      <article class="slide">
-        <div class="slide__inner">
-          <p class="slide__kicker" data-i18n="s3k">03 / 03 · source only</p>
-          <h2 class="slide__title">Godot_Game</h2>
-          <p class="slide__desc" data-i18n="p3desc">A 2D game prototype in Godot: a playable loop that runs from start to finishing the level.</p>
-          <ul class="tags">
-            <li>Godot</li><li>GDScript</li><li>2D</li>
-          </ul>
-          <div class="slide__actions">
-            <a class="btn btn--outline" href="https://github.com/HHHHia/Godot_Game" data-i18n="source">Source ↗</a>
-          </div>
-        </div>
-        <span class="slide__ghost" aria-hidden="true">03</span>
-      </article>
-    </div>
-    <nav class="deck__dots" id="dots" aria-label="Projects / 專案"></nav>
-    <p class="deck__hint" data-i18n="scrollHint">scroll ↓</p>
-  </section>
-
-  <section class="section section--alt" id="learn">
-    <div class="wrap">
-      <p class="sec-kicker" data-i18n="learnKicker">writing</p>
-      <h2 class="sec-title" data-i18n="learnTitle">Learn</h2>
-      <div class="learn">
-        <p data-i18n="learnDesc">Course notes on computer networking, rewritten in plain language. Still being organised.</p>
-        <a class="learn__link" href="./learn/" data-i18n="learnCta">Open the notes →</a>
-      </div>
-    </div>
-  </section>
+  </noscript>
 </main>
-
-<footer>
-  <span data-i18n="footerLeft">© 2026 Parco · plain HTML and CSS, no framework</span>
-  <a href="https://github.com/HHHHia">github.com/HHHHia ↗</a>
-<div class="play" id="play" hidden>
-  <div class="play__panel" role="dialog" aria-modal="true" aria-labelledby="play-title">
-    <div class="play__bar">
-      <span id="play-title">Read You Like a Book</span>
-      <div class="play__tools">
-        <div class="lang lang--play" role="group" aria-label="Language / 語言">
-          <button class="lang__btn is-on" data-lang="en" aria-pressed="true">EN</button>
-          <button class="lang__btn" data-lang="zh" aria-pressed="false">中文</button>
-        </div>
-        <button class="play__close" type="button" data-play-close>Esc</button>
-      </div>
-    </div>
-    <div class="play__body" id="play-body"></div>
-  </div>
-</div>
-
-<script src="assets/read-you-like-a-book.js"></script>
-<script>
-  const I18N = {
-    en: {
-      title: "Parco Lee — cybersecurity student, game maker",
-      kicker: "hong kong · cyber security",
-      tagline: "Cybersecurity student. I build small games and the tools around them.",
-      edu: "BSc Cybersecurity · City University of Hong Kong",
-      seeProjects: "See the projects",
-      projectsKicker: "selected work",
-      projectsTitle: "Projects",
-      s1k: "01 / 03 · playable in the browser",
-      s2k: "02 / 03 · Windows build",
-      s3k: "03 / 03 · source only",
-      p1desc: "Rock-paper-scissors against five predictors that learn your habits as you play. Pure counting, no neural nets: a fixed pattern gets read at about 99%, truly random players stay near 35%.",
-      p2desc: "A C++17 auto-battler with a C++ mod SDK and an in-game arena editor. Arenas, abilities and UI skins are data-driven, so new content ships without rebuilding the game.",
-      p3desc: "A 2D game prototype in Godot: a playable loop that runs from start to finishing the level.",
-      play: "Play",
-      download: "Download",
-      scrollHint: "scroll ↓",
-      source: "Source ↗",
-      learnKicker: "writing",
-      learnTitle: "Learn",
-      learnDesc: "Course notes on computer networking, rewritten in plain language. Still being organised.",
-      learnCta: "Open the notes →",
-      footerLeft: "© 2026 Parco Lee · plain HTML and CSS, no framework"
-    },
-    zh: {
-      title: "Parco Lee — 網絡安全學生，業餘做遊戲",
-      kicker: "香港 · 網絡安全",
-      tagline: "網絡安全專業學生。平時做點小遊戲，還有配合它們用的工具。",
-      edu: "理學士（網絡安全）· 香港城市大學",
-      seeProjects: "看專案",
-      projectsKicker: "selected work",
-      projectsTitle: "專案",
-      s1k: "01 / 03 · 瀏覽器內可玩",
-      s2k: "02 / 03 · Windows 下載",
-      s3k: "03 / 03 · 只有原始碼",
-      p1desc: "和五個統計模型玩石頭剪刀布，邊玩邊學你的出拳習慣。全靠計數表，沒有神經網絡：固定套路會被讀到約 99%，真隨機的人停在 35% 上下。",
-      p2desc: "用 C++17 寫的自動對戰遊戲，附 C++ mod SDK 和內建競技場編輯器。場景、技能、介面皮膚全部數據驅動，加內容不用重新編譯。",
-      p3desc: "Godot 做的 2D 遊戲原型：從開局到通關是一條完整可玩的流程。",
-      play: "開始玩",
-      download: "下載",
-      scrollHint: "向下滑 ↓",
-      source: "原始碼 ↗",
-      learnKicker: "writing",
-      learnTitle: "學習筆記",
-      learnDesc: "計算機網絡課程的筆記，用大白話重寫過。還在整理中。",
-      learnCta: "打開筆記 →",
-      footerLeft: "© 2026 Parco Lee · 純 HTML/CSS，沒有框架"
-    }
-  };
-
-  const KEY = "parco-lang";
-  const nodes = document.querySelectorAll("[data-i18n]");
-  const langButtons = document.querySelectorAll("[data-lang]");
-  let current = "en";
-
-  function apply(lang) {
-    current = lang;
-    const dict = I18N[lang] || I18N.en;
-    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
-    document.title = dict.title;
-    nodes.forEach((node) => {
-      const key = node.dataset.i18n;
-      if (dict[key] !== undefined) node.textContent = dict[key];
-    });
-    langButtons.forEach((btn) => {
-      const on = btn.dataset.lang === lang;
-      btn.classList.toggle("is-on", on);
-      btn.setAttribute("aria-pressed", String(on));
-    });
-    if (game) game.setLang();
-  }
-
-  langButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const lang = btn.dataset.lang;
-      apply(lang);
-      try { localStorage.setItem(KEY, lang); } catch (e) {}
-    });
-  });
-
-  /* ---------- project deck ---------- */
-  const deck = document.getElementById("deck");
-  const slides = Array.from(deck.querySelectorAll(".slide"));
-  const dots = document.getElementById("dots");
-
-  slides.forEach((slide, i) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "deck__dot" + (i === 0 ? " is-on" : "");
-    dot.setAttribute("aria-label", "Project " + (i + 1));
-    dot.addEventListener("click", () => goTo(i));
-    dots.appendChild(dot);
-  });
-
-  function goTo(i) {
-    const top = i * deck.clientHeight;
-    deck.scrollTo({ top: top, behavior: "smooth" });
-  }
-
-  let ticking = false;
-  deck.addEventListener("scroll", () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      const i = Math.round(deck.scrollTop / Math.max(1, deck.clientHeight));
-      Array.from(dots.children).forEach((dot, k) => dot.classList.toggle("is-on", k === i));
-    });
-  }, { passive: true });
-
-  const deckWrap = document.getElementById("projects");
-  window.addEventListener("keydown", (e) => {
-    if (!playEl.hidden) return;
-    if (Math.abs(deckWrap.getBoundingClientRect().top) > 40) return;
-    const i = Math.round(deck.scrollTop / Math.max(1, deck.clientHeight));
-    if (e.key === "ArrowDown" || e.key === "PageDown") {
-      e.preventDefault();
-      goTo(Math.min(i + 1, slides.length - 1));
-    } else if (e.key === "ArrowUp" || e.key === "PageUp") {
-      e.preventDefault();
-      goTo(Math.max(i - 1, 0));
-    }
-  });
-
-  /* ---------- play overlay ---------- */
-  const playEl = document.getElementById("play");
-  const playBody = document.getElementById("play-body");
-  let game = null;
-
-  function openPlay() {
-    if (!game) {
-      game = window.RYLAB.mount({
-        root: playBody,
-        getLang: () => current,
-        onClose: closePlay
-      });
-    } else {
-      game.reset();
-    }
-    playEl.hidden = false;
-    document.body.classList.add("is-locked");
-    const target = playBody.querySelector("input, button");
-    if (target) window.setTimeout(() => target.focus(), 40);
-  }
-
-  function closePlay() {
-    playEl.hidden = true;
-    document.body.classList.remove("is-locked");
-  }
-
-  document.querySelectorAll("[data-open]").forEach((btn) => {
-    btn.addEventListener("click", openPlay);
-  });
-
-  playEl.addEventListener("click", (e) => {
-    if (e.target === playEl) closePlay();
-  });
-
-  const playClose = playEl.querySelector("[data-play-close]");
-  if (playClose) playClose.addEventListener("click", closePlay);
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !playEl.hidden) closePlay();
-  });
-
-  let saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
-  apply(saved === "zh" ? "zh" : "en");
-</script>
+<script src="assets/code-rain.js"></script>
+<script src="assets/eye.js"></script>
 </body>
 </html>

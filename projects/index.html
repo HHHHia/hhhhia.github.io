@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects — Parco Lee</title>
+<meta name="description" content="Selected projects by Parco Lee: a browser-playable rock-paper-scissors predictor, OrbDuel, and a Godot prototype.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050403">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050403'/%3E%3Cpath d='M3 16C8 8 24 8 29 16C24 24 8 24 3 16z' fill='none' stroke='%23efe9dc' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffb055'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23050403'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #050403;
+    --cream: #efe9dc;
+    --body: #cfc6b7;
+    --muted: #9b9283;
+    --dim: #716a5e;
+    --hair: rgba(239, 233, 220, .15);
+    --amber: #ffb055;
+    --green: #7adf96;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html {
+    background: var(--bg);
+    color-scheme: dark;
+    scrollbar-color: rgba(255, 176, 85, .35) var(--bg);
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--body);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  button { font: inherit; }
+  ::selection { background: rgba(255, 176, 85, .3); color: var(--cream); }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+  .rain {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: .42;
+  }
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 82% 72% at 50% 12%, rgba(5, 4, 3, .97) 0%, rgba(5, 4, 3, .93) 42%, rgba(5, 4, 3, .62) 76%, rgba(5, 4, 3, .34) 100%);
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: clamp(22px, 4.2vw, 52px) clamp(22px, 4.5vw, 64px) 0;
+  }
+  .wordmark {
+    color: var(--cream);
+    text-decoration: none;
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: .005em;
+    transition: color .2s ease;
+  }
+  .wordmark:hover { color: var(--amber); }
+
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .08em;
+    line-height: 1;
+  }
+  .lang__btn {
+    appearance: none;
+    padding: .45rem .6rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+    transition: color .16s ease, border-color .16s ease, background-color .16s ease;
+  }
+  .lang__btn:hover { color: var(--cream); }
+  .lang__btn.is-on {
+    color: var(--amber);
+    border-color: rgba(255, 176, 85, .38);
+    background: rgba(255, 176, 85, .065);
+  }
+  .lang--play .lang__btn { padding: .33rem .48rem; font-size: .64rem; }
+
+  /* ---------- projects ---------- */
+  .work {
+    position: relative;
+    z-index: 2;
+    width: min(1120px, calc(100% - 2 * clamp(22px, 4.5vw, 64px)));
+    margin: 0 auto;
+    padding: clamp(46px, 7vw, 92px) 0 clamp(64px, 10vw, 130px);
+  }
+  .projects {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--hair);
+  }
+  .project {
+    display: grid;
+    grid-template-columns: clamp(2.35rem, 4vw, 3.8rem) minmax(0, 1fr);
+    column-gap: clamp(10px, 2.2vw, 28px);
+    padding: clamp(32px, 5vw, 54px) 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .project__num {
+    padding-top: .48rem;
+    color: var(--amber);
+    font-family: var(--mono);
+    font-size: .72rem;
+    line-height: 1;
+    letter-spacing: .08em;
+  }
+  .project__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-bottom: 12px;
+  }
+  .project__kicker {
+    color: var(--green);
+    font-family: var(--mono);
+    font-size: .68rem;
+    line-height: 1.4;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+  }
+  .project__title {
+    margin: 0 0 14px;
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -.02em;
+  }
+  .project__desc {
+    max-width: 68ch;
+    margin: 0;
+    color: var(--body);
+    font-size: clamp(.97rem, 1.1vw, 1.07rem);
+    line-height: 1.72;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .67rem;
+    line-height: 1.5;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+  .tags li + li::before {
+    content: "/";
+    margin: 0 .75em;
+    color: rgba(239, 233, 220, .24);
+  }
+
+  /* ---------- buttons ---------- */
+  .project__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
+    appearance: none;
+    padding: .65rem .9rem;
+    border: 1px solid rgba(239, 233, 220, .23);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--cream);
+    font-family: var(--mono);
+    font-size: .68rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: .08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color .16s ease, border-color .16s ease, background-color .16s ease;
+  }
+  .btn:hover { color: var(--amber); border-color: rgba(255, 176, 85, .68); }
+  .btn--primary {
+    border-color: var(--amber);
+    background: var(--amber);
+    color: #120c05;
+    font-weight: 700;
+  }
+  .btn--primary:hover {
+    border-color: #ffc57f;
+    background: #ffc57f;
+    color: #120c05;
+  }
+  .btn--quiet {
+    padding-inline: .35rem;
+    border-color: transparent;
+    color: var(--muted);
+  }
+  .btn--quiet:hover { border-color: transparent; color: var(--amber); background: transparent; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---------- game overlay ---------- */
+  .play {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: clamp(10px, 3vw, 32px);
+    background: rgba(5, 4, 3, .9);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+  .play[hidden] { display: none; }
+  .play__panel {
+    display: flex;
+    flex-direction: column;
+    width: min(720px, 100%);
+    max-height: min(90svh, 880px);
+    overflow: hidden;
+    border: 1px solid rgba(122, 223, 150, .32);
+    border-radius: 4px;
+    background: #090a07;
+    color: var(--cream);
+    box-shadow: 0 28px 80px -40px rgba(0, 0, 0, .95);
+  }
+  .play__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--hair);
+    color: var(--green);
+    font-family: var(--mono);
+    font-size: .66rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  .play__tools { display: flex; align-items: center; gap: 10px; }
+  .play__close {
+    appearance: none;
+    padding: .35rem .55rem;
+    border: 1px solid rgba(239, 233, 220, .2);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--cream);
+    font: inherit;
+    font-size: .66rem;
+    letter-spacing: .08em;
+    cursor: pointer;
+  }
+  .play__close:hover { border-color: var(--amber); color: var(--amber); }
+  .play__body { padding: clamp(16px, 3vw, 24px); overflow-y: auto; }
+
+  .game { color: #d6d0c3; font-family: var(--mono); font-size: .8rem; }
+  .game__lead { margin: 0 0 12px; color: var(--cream); font-family: var(--sans); font-size: 1.08rem; }
+  .game__form { display: flex; flex-wrap: wrap; gap: 8px; }
+  .game__input {
+    flex: 1 1 200px;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid rgba(239, 233, 220, .2);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, .035);
+    color: var(--cream);
+    font: inherit;
+  }
+  .game__input:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 2px rgba(255, 176, 85, .15); }
+  .game__btn {
+    appearance: none;
+    padding: 10px 16px;
+    border: 1px solid rgba(239, 233, 220, .22);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--cream);
+    font: inherit;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+  }
+  .game__btn:hover { border-color: var(--amber); color: var(--amber); }
+  .game__btn--go { border-color: var(--amber); background: var(--amber); color: #120c05; font-weight: 700; }
+  .game__btn--go:hover { border-color: #ffc57f; background: #ffc57f; color: #120c05; }
+  .game__hint { margin: 10px 0 0; color: #8f8779; font-size: .7rem; }
+  .game__sub {
+    margin: 22px 0 10px;
+    color: var(--green);
+    font-size: .68rem;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .game__board { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+  .game__board li { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px dashed rgba(239, 233, 220, .1); }
+  .game__rank { width: 1.4em; color: var(--dim); }
+  .game__who { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .game__num { color: var(--amber); }
+  .game__board .game__empty { display: block; color: var(--dim); border: 0; }
+  .game__meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; }
+  .game__memory { margin: 10px 0 0; color: var(--amber); font-size: .7rem; }
+  .game__stage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 12px; }
+  .game__move {
+    appearance: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 16px 8px;
+    border: 1px solid rgba(239, 233, 220, .22);
+    border-radius: 2px;
+    background: rgba(255, 176, 85, .04);
+    color: var(--cream);
+    font: inherit;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+  }
+  .game__move b { color: inherit; font-family: var(--sans); font-size: .95rem; font-weight: 600; }
+  .game__move span { color: var(--muted); font-size: .68rem; letter-spacing: .2em; }
+  .game__move:hover:not(:disabled) { border-color: var(--amber); background: rgba(255, 176, 85, .08); color: var(--amber); }
+  .game__move:disabled { opacity: .42; cursor: default; }
+  .game__result { min-height: 1.4em; margin: 0; color: var(--muted); font-size: .74rem; letter-spacing: .04em; }
+  .game__result.is-win { color: #7fe29a; }
+  .game__result.is-draw { color: var(--amber); }
+  .game__result.is-lose { color: #ff8372; }
+  .game__table { width: 100%; border-collapse: collapse; font-size: .72rem; }
+  .game__table th {
+    padding: 4px 6px;
+    border-bottom: 1px solid rgba(239, 233, 220, .12);
+    color: var(--dim);
+    font-size: .64rem;
+    font-weight: 400;
+    letter-spacing: .14em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  .game__table td { padding: 6px; border-bottom: 1px solid rgba(239, 233, 220, .06); }
+  .game__table tr.is-hot td { background: rgba(255, 176, 85, .05); color: var(--amber); }
+  .game__kicker { margin: 0; color: var(--green); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; }
+  .game__rate { margin: 6px 0; color: var(--cream); font-size: clamp(2.4rem, 7vw, 3.4rem); letter-spacing: -.03em; }
+  .game__verdict { margin: 0 0 10px; color: var(--cream); font-size: .9rem; }
+  .game__note { margin: 0 0 6px; color: var(--muted); font-size: .74rem; }
+  .game__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
+  body.is-locked { overflow: hidden; }
+
+  @media (max-width: 560px) {
+    .project { grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: 8px; }
+    .project__num { padding-top: .4rem; font-size: .66rem; }
+    .project__top { align-items: flex-start; gap: 8px 18px; }
+    .project__actions { width: 100%; }
+    .project__kicker { font-size: .63rem; letter-spacing: .14em; }
+    .play__bar { align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wordmark, .lang__btn, .btn, .game__btn, .game__move { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="rain" class="rain" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="wordmark" href="../" aria-label="Parco Lee — home">Parco Lee</a>
+  <div class="lang" role="group" aria-label="Language / 語言">
+    <button class="lang__btn is-on" type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button class="lang__btn" type="button" data-lang="zh" aria-pressed="false">中文</button>
+  </div>
+</header>
+
+<main class="work" id="main">
+  <h1 class="sr-only" data-i18n="pageTitle">Projects</h1>
+
+  <ol class="projects">
+    <li class="project">
+      <span class="project__num" aria-hidden="true">01</span>
+      <div class="project__main">
+        <div class="project__top">
+          <span class="project__kicker" data-i18n="s1k">playable in the browser</span>
+          <div class="project__actions">
+            <button class="btn btn--primary" type="button" data-open="rylab" data-i18n="play">Play</button>
+            <a class="btn btn--quiet" href="https://github.com/HHHHia/Read-You-Like-a-Book"><span data-i18n="source">Source</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <h2 class="project__title">Read You Like a Book</h2>
+        <p class="project__desc" data-i18n="p1desc">Rock-paper-scissors against five predictors that learn your habits as you play. Pure counting, no neural nets: a fixed pattern gets read at about 99%, truly random players stay near 35%.</p>
+        <ul class="tags">
+          <li>C++</li>
+          <li>raylib</li>
+          <li data-i18n="tagCount">count-based</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="project">
+      <span class="project__num" aria-hidden="true">02</span>
+      <div class="project__main">
+        <div class="project__top">
+          <span class="project__kicker" data-i18n="s2k">Windows build</span>
+          <div class="project__actions">
+            <a class="btn btn--primary" href="https://github.com/HHHHia/OrbDuel-Mod-Studio/releases/latest" data-i18n="download">Download</a>
+            <a class="btn btn--quiet" href="https://github.com/HHHHia/OrbDuel-Mod-Studio"><span data-i18n="source">Source</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <h2 class="project__title">OrbDuel</h2>
+        <p class="project__desc" data-i18n="p2desc">A C++17 auto-battler with a C++ mod SDK and an in-game arena editor. Arenas, abilities and UI skins are data-driven, so new content ships without rebuilding the game.</p>
+        <ul class="tags">
+          <li>C++17</li>
+          <li>SDL2</li>
+          <li data-i18n="tagMod">mod SDK</li>
+          <li>MIT</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="project">
+      <span class="project__num" aria-hidden="true">03</span>
+      <div class="project__main">
+        <div class="project__top">
+          <span class="project__kicker" data-i18n="s3k">source only</span>
+          <div class="project__actions">
+            <a class="btn btn--quiet" href="https://github.com/HHHHia/Godot_Game"><span data-i18n="source">Source</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <h2 class="project__title">Godot_Game</h2>
+        <p class="project__desc" data-i18n="p3desc">A 2D game prototype in Godot: a playable loop that runs from start to finishing the level.</p>
+        <ul class="tags">
+          <li>Godot</li>
+          <li>GDScript</li>
+          <li>2D</li>
+        </ul>
+      </div>
+    </li>
+  </ol>
+</main>
+
+<div class="play" id="play" hidden>
+  <div class="play__panel" role="dialog" aria-modal="true" aria-labelledby="play-title">
+    <div class="play__bar">
+      <span id="play-title">Read You Like a Book</span>
+      <div class="play__tools">
+        <div class="lang lang--play" role="group" aria-label="Language / 語言">
+          <button class="lang__btn is-on" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang__btn" type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <button class="play__close" type="button" data-play-close>Esc</button>
+      </div>
+    </div>
+    <div class="play__body" id="play-body"></div>
+  </div>
+</div>
+
+<script src="../assets/code-rain.js"></script>
+<script src="../assets/read-you-like-a-book.js"></script>
+<script>
+  const I18N = {
+    en: {
+      title: "Projects — Parco Lee",
+      pageTitle: "Projects",
+      s1k: "playable in the browser",
+      s2k: "Windows build",
+      s3k: "source only",
+      p1desc: "Rock-paper-scissors against five predictors that learn your habits as you play. Pure counting, no neural nets: a fixed pattern gets read at about 99%, truly random players stay near 35%.",
+      p2desc: "A C++17 auto-battler with a C++ mod SDK and an in-game arena editor. Arenas, abilities and UI skins are data-driven, so new content ships without rebuilding the game.",
+      p3desc: "A 2D game prototype in Godot: a playable loop that runs from start to finishing the level.",
+      tagCount: "count-based",
+      tagMod: "mod SDK",
+      play: "Play",
+      download: "Download",
+      source: "Source"
+    },
+    zh: {
+      title: "專案 — Parco Lee",
+      pageTitle: "專案",
+      s1k: "瀏覽器內可玩",
+      s2k: "Windows 下載",
+      s3k: "只有原始碼",
+      p1desc: "和五個統計模型玩石頭剪刀布，邊玩邊學你的出拳習慣。全靠計數表，沒有神經網絡：固定套路會被讀到約 99%，真隨機的人停在 35% 上下。",
+      p2desc: "用 C++17 寫的自動對戰遊戲，附 C++ mod SDK 和內建競技場編輯器。場景、技能、介面皮膚全部數據驅動，加內容不用重新編譯。",
+      p3desc: "Godot 做的 2D 遊戲原型：從開局到通關是一條完整可玩的流程。",
+      tagCount: "計數模型",
+      tagMod: "模組 SDK",
+      play: "開始玩",
+      download: "下載",
+      source: "原始碼"
+    }
+  };
+
+  const KEY = "parco-lang";
+  const nodes = document.querySelectorAll("[data-i18n]");
+  const langButtons = document.querySelectorAll("[data-lang]");
+  let current = "en";
+
+  function apply(lang) {
+    current = lang;
+    const dict = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+    document.title = dict.title;
+    nodes.forEach((node) => {
+      const key = node.dataset.i18n;
+      if (dict[key] !== undefined) node.textContent = dict[key];
+    });
+    langButtons.forEach((btn) => {
+      const on = btn.dataset.lang === lang;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+    if (game) game.setLang();
+  }
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const lang = btn.dataset.lang;
+      apply(lang);
+      try { localStorage.setItem(KEY, lang); } catch (e) {}
+    });
+  });
+
+  /* ---------- browser game ---------- */
+  const playEl = document.getElementById("play");
+  const playBody = document.getElementById("play-body");
+  let game = null;
+  let opener = null;
+
+  function openPlay(event) {
+    opener = event.currentTarget;
+    if (!game) {
+      game = window.RYLAB.mount({
+        root: playBody,
+        getLang: () => current,
+        onClose: closePlay
+      });
+    } else {
+      game.reset();
+    }
+    playEl.hidden = false;
+    document.body.classList.add("is-locked");
+    const target = playBody.querySelector("input, button");
+    if (target) window.setTimeout(() => target.focus(), 40);
+  }
+
+  function closePlay() {
+    playEl.hidden = true;
+    document.body.classList.remove("is-locked");
+    if (opener) {
+      opener.focus();
+      opener = null;
+    }
+  }
+
+  document.querySelectorAll("[data-open]").forEach((btn) => {
+    btn.addEventListener("click", openPlay);
+  });
+
+  playEl.addEventListener("click", (e) => {
+    if (e.target === playEl) closePlay();
+  });
+
+  const playClose = playEl.querySelector("[data-play-close]");
+  if (playClose) playClose.addEventListener("click", closePlay);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !playEl.hidden) closePlay();
+  });
+
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  apply(saved === "zh" ? "zh" : "en");
+</script>
+</body>
+</html>
