@@ -194,20 +194,17 @@
       var dy = y - gy;
       var r = Math.sqrt(dx * dx + dy * dy);
 
-      // At rest this is solid black. During a dive, the pupil becomes a
+      // At rest the pupil itself is solid black. During a dive, it becomes a
       // window onto one smaller eye that fades in with the zoom.
       if (r < PUPIL_R) {
         if (innerAlpha > 0.001) {
           shade((x - gx) / NEST_K, (y - gy) / NEST_K, 1, 0, 0, 0);
           outA = innerAlpha;
         }
+      } else if (r >= 0.452 && r < 0.49) {
+        // A narrow dark ring separates the iris from the sclera.
         return;
-      }
-
-      // A narrow dark ring separates the iris from the sclera.
-      if (r >= 0.452 && r < 0.49) return;
-
-      if (r < IRIS_R) {
+      } else if (r < IRIS_R) {
         // Iris fibres: two angular noise fields, a bright inner ring and a
         // darker rim where the iris meets the sclera.
         var rr = (r - PUPIL_R) / (IRIS_R - PUPIL_R);
@@ -239,8 +236,8 @@
         outB = clamp(sb, 0, 0.96);
       }
 
-      // Catch-light on the iris around the pupil. Cells inside the pupil have
-      // already returned above, so this reads as a bright crescent.
+      // Catch-light sits on top of the pupil and iris. Apply it after the
+      // pupil/inner-eye pass so the dark pupil cannot clip it.
       var hx = x - (gx - 0.095);
       var hy = y - (gy + 0.145);
       var hr = Math.sqrt(hx * hx + hy * hy);
@@ -248,11 +245,13 @@
         if (hr < 0.068) {
           outB = 0.98;
           outInk = "hot";
+          outA = 1;
         } else {
           var glow = 0.75 * (1 - (hr - 0.068) / 0.037);
           if (glow > outB) {
             outB = glow;
             outInk = "hot";
+            outA = 1;
           }
         }
       }
