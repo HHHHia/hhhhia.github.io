@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Projects & CV — Parco Lee</title>
-<meta name="description" content="Parco Lee's projects and CV: BSc Cybersecurity at City University of Hong Kong, data-driven C++ game projects, education and skills.">
+<title>Projects — Parco Lee</title>
+<meta name="description" content="Selected projects by Parco Lee: a browser-playable rock-paper-scissors predictor, OrbDuel / Mod Studio, Cricket-fighting, and a Godot prototype.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050403">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050403'/%3E%3Cpath d='M3 16C8 8 24 8 29 16C24 24 8 24 3 16z' fill='none' stroke='%23efe9dc' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffb055'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23050403'/%3E%3C/svg%3E">
@@ -119,174 +119,19 @@
     margin: 0 auto;
     padding: clamp(46px, 7vw, 92px) 0 clamp(64px, 10vw, 130px);
   }
-
-  /* ---------- intro ---------- */
-  .intro { padding-bottom: clamp(44px, 6vw, 74px); }
-  .intro__kicker {
-    margin: 0 0 18px;
-    color: var(--green);
-    font-family: var(--mono);
-    font-size: .7rem;
-    line-height: 1.5;
-    letter-spacing: .17em;
-    text-transform: uppercase;
-  }
-  .intro__name {
-    margin: 0;
-    color: var(--cream);
-    font-family: var(--serif);
-    font-size: clamp(3rem, 8.5vw, 5.8rem);
-    font-style: italic;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -.025em;
-  }
-  .intro__alias {
-    margin: 14px 0 0;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: .67rem;
-    line-height: 1.5;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-  }
-  .intro__summary {
-    max-width: 64ch;
-    margin: 24px 0 0;
-    color: var(--body);
-    font-size: clamp(1rem, 1.2vw, 1.1rem);
-    line-height: 1.72;
-  }
-  .contact {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 22px;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: .68rem;
-    line-height: 1.5;
-    letter-spacing: .05em;
-  }
-  .contact li { display: flex; align-items: center; }
-  .contact a {
-    color: var(--cream);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(239, 233, 220, .2);
-    padding-bottom: 2px;
-    transition: color .16s ease, border-color .16s ease;
-  }
-  .contact a:hover { color: var(--amber); border-color: rgba(255, 176, 85, .68); }
-
-  /* ---------- cv chapters ---------- */
-  .chapter {
-    padding: clamp(28px, 3.6vw, 40px) 0 clamp(44px, 6vw, 68px);
-    border-top: 1px solid var(--hair);
-  }
-  .chapter__label {
-    margin: 0 0 clamp(22px, 3vw, 30px);
-    color: var(--green);
-    font-family: var(--mono);
-    font-size: .68rem;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: .17em;
-    text-transform: uppercase;
-  }
-  .schools { margin: 0; padding: 0; list-style: none; }
-  .school + .school { margin-top: clamp(24px, 3vw, 32px); }
-  .school__top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px 24px;
-  }
-  .school__name {
-    margin: 0;
-    color: var(--cream);
-    font-family: var(--serif);
-    font-size: clamp(1.5rem, 2.7vw, 2rem);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -.01em;
-  }
-  .school__date {
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: .67rem;
-    line-height: 1.5;
-    letter-spacing: .08em;
-    white-space: nowrap;
-  }
-  .school__degree { margin: 7px 0 0; color: var(--body); font-size: clamp(.95rem, 1.05vw, 1.02rem); }
-
-  .facts {
-    display: grid;
-    gap: 8px;
-    max-width: 80ch;
-    margin: 15px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .facts li {
-    position: relative;
-    padding-left: 20px;
-    color: var(--body);
-    font-size: clamp(.95rem, 1.05vw, 1.02rem);
-    line-height: 1.68;
-  }
-  .facts li::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: .78em;
-    width: 7px;
-    height: 1px;
-    background: var(--amber);
-  }
-  .facts strong { color: var(--cream); font-weight: 600; }
-
-  .skills { margin: 0; }
-  .skills__row {
-    display: grid;
-    grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr);
-    gap: 4px 24px;
-    padding: 14px 0;
-    border-bottom: 1px solid rgba(239, 233, 220, .1);
-  }
-  .skills__row:first-child { padding-top: 0; }
-  .skills__row:last-child { padding-bottom: 0; border-bottom: 0; }
-  .skills dt {
-    padding-top: .22em;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: .67rem;
-    line-height: 1.5;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-  }
-  .skills dd { margin: 0; color: var(--body); font-size: clamp(.95rem, 1.05vw, 1.02rem); line-height: 1.68; }
-
   .projects {
     list-style: none;
     margin: 0;
     padding: 0;
+    border-top: 1px solid var(--hair);
   }
   .project {
     display: grid;
     grid-template-columns: clamp(2.35rem, 4vw, 3.8rem) minmax(0, 1fr);
     column-gap: clamp(10px, 2.2vw, 28px);
-    padding: clamp(28px, 4.2vw, 46px) 0;
+    padding: clamp(32px, 5vw, 54px) 0;
     border-bottom: 1px solid var(--hair);
   }
-  .project:first-child { padding-top: 0; }
-  .chapter--projects { padding-bottom: 0; }
-  .chapter--projects .project:last-child { border-bottom: 0; }
-  .chapter--last { padding-bottom: 0; }
   .project__num {
     padding-top: .48rem;
     color: var(--amber);
@@ -553,12 +398,10 @@
     .project__top { align-items: flex-start; gap: 8px 18px; }
     .project__actions { width: 100%; }
     .project__kicker { font-size: .63rem; letter-spacing: .14em; }
-    .skills__row { grid-template-columns: 1fr; gap: 4px; }
-    .skills dt { padding-top: 0; }
     .play__bar { align-items: flex-start; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .wordmark, .lang__btn, .btn, .contact a, .game__btn, .game__move { transition: none; }
+    .wordmark, .lang__btn, .btn, .game__btn, .game__move { transition: none; }
   }
 </style>
 </head>
@@ -576,180 +419,88 @@
 </header>
 
 <main class="work" id="main">
-  <section class="intro" aria-labelledby="intro-name">
-    <p class="intro__kicker" data-i18n="introKicker">BSc Cybersecurity · City University of Hong Kong</p>
-    <h1 class="intro__name" id="intro-name">Parco Lee</h1>
-    <p class="intro__alias" data-i18n="introAlias">LEE Pak Ho (Parco)</p>
-    <p class="intro__summary" data-i18n="summary">Cybersecurity student at City University of Hong Kong, with an Associate in Information Technology from HKCC (CGPA 3.71, Dean's List). Builds C++ projects and tests them with data. One runs 160,992 matches to check how fair the game is.</p>
-    <ul class="contact">
-      <li data-i18n="contactPlace">Hong Kong</li>
-      <li><a href="mailto:huanghaihia@gmail.com">huanghaihia@gmail.com</a></li>
-      <li><a href="tel:+85297483142">+852 9748 3142</a></li>
-      <li><a href="https://github.com/HHHHia">github.com/HHHHia <span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://hhhhia.github.io">hhhhia.github.io <span aria-hidden="true">↗</span></a></li>
-    </ul>
-  </section>
+  <h1 class="sr-only" data-i18n="pageTitle">Projects</h1>
 
-  <section class="chapter" aria-labelledby="education-label">
-    <h2 class="chapter__label" id="education-label" data-i18n="eduLabel">Education</h2>
-    <ul class="schools">
-      <li class="school">
-        <div class="school__top">
-          <h3 class="school__name" data-i18n="edu1school">City University of Hong Kong</h3>
-          <span class="school__date" data-i18n="edu1date">2026 – Present</span>
+  <ol class="projects">
+    <li class="project">
+      <span class="project__num" aria-hidden="true">01</span>
+      <div class="project__main">
+        <div class="project__top">
+          <span class="project__kicker" data-i18n="s1k">playable in the browser</span>
+          <div class="project__actions">
+            <button class="btn btn--primary" type="button" data-open="rylab" data-i18n="play">Play</button>
+            <a class="btn btn--quiet" href="https://github.com/HHHHia/Read-You-Like-a-Book"><span data-i18n="source">Source</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <p class="school__degree" data-i18n="edu1degree">BSc Cybersecurity</p>
-      </li>
-      <li class="school">
-        <div class="school__top">
-          <h3 class="school__name" data-i18n="edu2school">Hong Kong Community College (PolyU SPEED)</h3>
-          <span class="school__date">2024 – 2026</span>
-        </div>
-        <p class="school__degree" data-i18n="edu2degree">Associate in Information Technology</p>
-        <ul class="facts">
-          <li data-i18n="edu2f1">CGPA 3.71 / 4.0; Dean's List, Semester 1 2025/26 (semester GPA 4.24).</li>
-          <li data-i18n="edu2f2">Coursework: Discrete Structures, Object-Oriented Programming, Computer Organisation, Logic Design, Database Systems, Computer Programming.</li>
+        <h2 class="project__title">Read You Like a Book</h2>
+        <p class="project__desc" data-i18n="p1desc">Rock-paper-scissors against five predictors that learn your habits as you play. Pure counting, no neural nets: a fixed pattern gets read at about 99%, truly random players stay near 35%.</p>
+        <ul class="tags">
+          <li>C++</li>
+          <li>raylib</li>
+          <li data-i18n="tagCount">count-based</li>
         </ul>
-      </li>
-    </ul>
-  </section>
-
-  <section class="chapter chapter--projects" aria-labelledby="projects-label">
-    <h2 class="chapter__label" id="projects-label" data-i18n="projLabel">Selected projects</h2>
-
-    <ol class="projects">
-      <li class="project">
-        <span class="project__num" aria-hidden="true">01</span>
-        <div class="project__main">
-          <div class="project__top">
-            <span class="project__kicker" data-i18n="s1k">solo project · 2026 · playable in the browser</span>
-            <div class="project__actions">
-              <button class="btn btn--primary" type="button" data-open="rylab" data-i18n="play">Play</button>
-              <a class="btn btn--quiet" href="https://github.com/HHHHia/Read-You-Like-a-Book"><span data-i18n="source">Source</span> <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <h3 class="project__title">Read You Like a Book</h3>
-          <ul class="facts">
-            <li><strong data-i18n="ry1t">Five models</strong><span data-i18n="ry1d"> — Frequency, first- and second-order Markov, and win/loss reaction models read 57 counters per player; a rock-only baseline is the fifth. The game counters the leader and uses no neural network or training.</span></li>
-            <li><strong data-i18n="ry2t">Results</strong><span data-i18n="ry2d"> — Over 300 test rounds per player type, the best model scored 298/300 (99%) on a fixed R-P-S cycle, 292/300 (97%) on “win and repeat”, and 106/300 (35%) on random play. The gap is the player's, not the model's.</span></li>
-            <li><strong data-i18n="ry3t">Testing</strong><span data-i18n="ry3d"> — Kept counting, saves and the leaderboard in a core without raylib. A console test runs in about 2 s with no window or GPU; rebuilt raylib from source to fix a DirectInput error reported as an OpenGL error.</span></li>
-          </ul>
-          <ul class="tags">
-            <li>C++20</li>
-            <li>raylib</li>
-            <li data-i18n="tagCount">count-based</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="project">
-        <span class="project__num" aria-hidden="true">02</span>
-        <div class="project__main">
-          <div class="project__top">
-            <span class="project__kicker" data-i18n="s2k">CS2310 team of 6 · top contributor (47 commits) · Nov 2026</span>
-            <div class="project__actions">
-              <a class="btn btn--primary" href="https://github.com/HHHHia/OrbDuel-Mod-Studio/releases/latest" data-i18n="download">Download</a>
-              <a class="btn btn--quiet" href="https://github.com/HHHHia/OrbDuel-Mod-Studio"><span data-i18n="source">Source</span> <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <h3 class="project__title">OrbDuel / Mod Studio</h3>
-          <ul class="facts">
-            <li><strong data-i18n="od1t">Team result</strong><span data-i18n="od1d"> — Co-built a C++17 physics auto-battler and a workshop for building arenas and mods. The team released v0.3.0 with a C++ mod SDK, an arena editor inside the game, 10 CTest targets and a 28,672-match balance report.</span></li>
-            <li><strong data-i18n="od2t">My work</strong><span data-i18n="od2d"> — Built combat and skill mechanics (charged dash, pierce, gravity well), map zones that use data files, JSON content checks, and sound effects.</span></li>
-          </ul>
-          <ul class="tags">
-            <li>C++17</li>
-            <li>SDL2</li>
-            <li>Dear ImGui</li>
-            <li data-i18n="tagMod">mod SDK</li>
-            <li>MIT</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="project">
-        <span class="project__num" aria-hidden="true">03</span>
-        <div class="project__main">
-          <div class="project__top">
-            <span class="project__kicker" data-i18n="s3k">solo project · Nov – Dec 2026</span>
-            <div class="project__actions">
-              <a class="btn btn--quiet" href="https://github.com/HHHHia/Cricket-fighting"><span data-i18n="source">Source</span> <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <h3 class="project__title">Cricket-fighting</h3>
-          <ul class="facts">
-            <li><strong data-i18n="cr1t">Data-driven fighters</strong><span data-i18n="cr1d"> — 15 characters, 40 skills and 3 maps are stored as JSON and PNG files under content/. Adding a fighter needs no rebuild, and a validator catches broken content before launch.</span></li>
-            <li><strong data-i18n="cr2t">Physics</strong><span data-i18n="cr2d"> — Wrote the zero-gravity circle physics at a fixed 120 Hz step. Any match can be replayed from its seed; nine arena hazards use the same content format, and the orbs fight on their own.</span></li>
-            <li><strong data-i18n="cr3t">Measured balance</strong><span data-i18n="cr3d"> — Built a headless runner: 169 1v1 matchups × 384 seeds and 1,001 free-for-all combinations × 96 seeds (160,992 matches); a Python tuner brought all 13 competitive fighters to 48.8–51.1% overall win rates.</span></li>
-            <li><strong data-i18n="cr4t">Visuals &amp; audio</strong><span data-i18n="cr4d"> — Added a 640×360 pixel look with 32×32 sprites, English/Chinese UI, and self-made CC0 audio.</span></li>
-          </ul>
-          <ul class="tags">
-            <li>C++17</li>
-            <li>SDL2</li>
-            <li>CMake</li>
-            <li data-i18n="tagJson">JSON content</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="project">
-        <span class="project__num" aria-hidden="true">04</span>
-        <div class="project__main">
-          <div class="project__top">
-            <span class="project__kicker" data-i18n="s4k">SEHH2242 group leader · team of 6 · 2025</span>
-            <div class="project__actions">
-              <a class="btn btn--quiet" href="https://github.com/infinityMark/ATM-Banking-System"><span data-i18n="source">Source</span> <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <h3 class="project__title">ATM-Banking-System</h3>
-          <ul class="facts">
-            <li><strong data-i18n="at1t">Team lead &amp; UI</strong><span data-i18n="at1d"> — Led a six-member team and built the UI framework and controller layer for a 29-class Java ATM app. It covers login, balance, withdrawal, transfer and transaction history.</span></li>
-            <li><strong data-i18n="at2t">Bug fixes</strong><span data-i18n="at2d"> — Fixed duplicate BankDatabase instances and transfer-history bugs; contributed 39 commits.</span></li>
-          </ul>
-          <ul class="tags">
-            <li>Java</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="project">
-        <span class="project__num" aria-hidden="true">05</span>
-        <div class="project__main">
-          <div class="project__top">
-            <span class="project__kicker" data-i18n="s5k">source only</span>
-            <div class="project__actions">
-              <a class="btn btn--quiet" href="https://github.com/HHHHia/Godot_Game"><span data-i18n="source">Source</span> <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <h3 class="project__title">Godot_Game</h3>
-          <p class="project__desc" data-i18n="p5desc">A 2D game prototype in Godot: a playable loop that runs from start to finishing the level.</p>
-          <ul class="tags">
-            <li>Godot</li>
-            <li>GDScript</li>
-            <li>2D</li>
-          </ul>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="chapter chapter--last" aria-labelledby="skills-label">
-    <h2 class="chapter__label" id="skills-label" data-i18n="skillsLabel">Skills</h2>
-    <dl class="skills">
-      <div class="skills__row">
-        <dt data-i18n="skillProg">Programming</dt>
-        <dd data-i18n="skillProgV">C++, Java, Python, SQL, GDScript, HTML/CSS</dd>
       </div>
-      <div class="skills__row">
-        <dt data-i18n="skillTools">Tools</dt>
-        <dd data-i18n="skillToolsV">Git, CMake, CTest, SDL2, raylib, Dear ImGui, Godot Engine, Visual Studio, VS Code</dd>
+    </li>
+
+    <li class="project">
+      <span class="project__num" aria-hidden="true">02</span>
+      <div class="project__main">
+        <div class="project__top">
+          <span class="project__kicker" data-i18n="s2k">team project · Windows build</span>
+          <div class="project__actions">
+            <a class="btn btn--primary" href="https://github.com/HHHHia/OrbDuel-Mod-Studio/releases/latest" data-i18n="download">Download</a>
+            <a class="btn btn--quiet" href="https://github.com/HHHHia/OrbDuel-Mod-Studio"><span data-i18n="source">Source</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <h2 class="project__title">OrbDuel</h2>
+        <p class="project__desc" data-i18n="p2desc">A C++17 auto-battler with a C++ mod SDK and an in-game arena editor. Arenas, abilities and UI skins are data-driven, so new content ships without rebuilding the game.</p>
+        <ul class="tags">
+          <li>C++17</li>
+          <li>SDL2</li>
+          <li data-i18n="tagMod">mod SDK</li>
+          <li>MIT</li>
+        </ul>
       </div>
-      <div class="skills__row">
-        <dt data-i18n="skillSpoken">Spoken</dt>
-        <dd data-i18n="skillSpokenV">Cantonese (native), Mandarin (fluent), English (intermediate)</dd>
+    </li>
+
+    <li class="project">
+      <span class="project__num" aria-hidden="true">03</span>
+      <div class="project__main">
+        <div class="project__top">
+          <span class="project__kicker" data-i18n="s3k">solo project · source only</span>
+          <div class="project__actions">
+            <a class="btn btn--quiet" href="https://github.com/HHHHia/Cricket-fighting"><span data-i18n="source">Source</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <h2 class="project__title">Cricket-fighting</h2>
+        <p class="project__desc" data-i18n="p3desc">A solo two-orb auto-battler, internally codenamed OrbDuel. Zero gravity, no player input: the orbs fight on autopilot. Characters, skills and maps live in JSON folders, so new content needs no rebuild.</p>
+        <ul class="tags">
+          <li>C++17</li>
+          <li>SDL2</li>
+          <li data-i18n="tagJson">JSON content</li>
+        </ul>
       </div>
-    </dl>
-  </section>
+    </li>
+
+    <li class="project">
+      <span class="project__num" aria-hidden="true">04</span>
+      <div class="project__main">
+        <div class="project__top">
+          <span class="project__kicker" data-i18n="s4k">source only</span>
+          <div class="project__actions">
+            <a class="btn btn--quiet" href="https://github.com/HHHHia/Godot_Game"><span data-i18n="source">Source</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <h2 class="project__title">Godot_Game</h2>
+        <p class="project__desc" data-i18n="p4desc">A 2D game prototype in Godot: a playable loop that runs from start to finishing the level.</p>
+        <ul class="tags">
+          <li>Godot</li>
+          <li>GDScript</li>
+          <li>2D</li>
+        </ul>
+      </div>
+    </li>
+  </ol>
 </main>
 
 <div class="play" id="play" hidden>
@@ -773,55 +524,16 @@
 <script>
   const I18N = {
     en: {
-      title: "Projects & CV — Parco Lee",
-      introKicker: "BSc Cybersecurity · City University of Hong Kong",
-      introAlias: "LEE Pak Ho (Parco)",
-      contactPlace: "Hong Kong",
-      summary: "Cybersecurity student at City University of Hong Kong, with an Associate in Information Technology from HKCC (CGPA 3.71, Dean's List). Builds C++ projects and tests them with data. One runs 160,992 matches to check how fair the game is.",
-      eduLabel: "Education",
-      edu1school: "City University of Hong Kong",
-      edu1degree: "BSc Cybersecurity",
-      edu1date: "2026 – Present",
-      edu2school: "Hong Kong Community College (PolyU SPEED)",
-      edu2degree: "Associate in Information Technology",
-      edu2f1: "CGPA 3.71 / 4.0; Dean's List, Semester 1 2025/26 (semester GPA 4.24).",
-      edu2f2: "Coursework: Discrete Structures, Object-Oriented Programming, Computer Organisation, Logic Design, Database Systems, Computer Programming.",
-      projLabel: "Selected projects",
-      s1k: "solo project · 2026 · playable in the browser",
-      s2k: "CS2310 team of 6 · top contributor (47 commits) · Nov 2026",
-      s3k: "solo project · Nov – Dec 2026",
-      s4k: "SEHH2242 group leader · team of 6 · 2025",
-      s5k: "source only",
-      ry1t: "Five models",
-      ry1d: " — Frequency, first- and second-order Markov, and win/loss reaction models read 57 counters per player; a rock-only baseline is the fifth. The game counters the leader and uses no neural network or training.",
-      ry2t: "Results",
-      ry2d: " — Over 300 test rounds per player type, the best model scored 298/300 (99%) on a fixed R-P-S cycle, 292/300 (97%) on “win and repeat”, and 106/300 (35%) on random play. The gap is the player's, not the model's.",
-      ry3t: "Testing",
-      ry3d: " — Kept counting, saves and the leaderboard in a core without raylib. A console test runs in about 2 s with no window or GPU; rebuilt raylib from source to fix a DirectInput error reported as an OpenGL error.",
-      od1t: "Team result",
-      od1d: " — Co-built a C++17 physics auto-battler and a workshop for building arenas and mods. The team released v0.3.0 with a C++ mod SDK, an arena editor inside the game, 10 CTest targets and a 28,672-match balance report.",
-      od2t: "My work",
-      od2d: " — Built combat and skill mechanics (charged dash, pierce, gravity well), map zones that use data files, JSON content checks, and sound effects.",
-      cr1t: "Data-driven fighters",
-      cr1d: " — 15 characters, 40 skills and 3 maps are stored as JSON and PNG files under content/. Adding a fighter needs no rebuild, and a validator catches broken content before launch.",
-      cr2t: "Physics",
-      cr2d: " — Wrote the zero-gravity circle physics at a fixed 120 Hz step. Any match can be replayed from its seed; nine arena hazards use the same content format, and the orbs fight on their own.",
-      cr3t: "Measured balance",
-      cr3d: " — Built a headless runner: 169 1v1 matchups × 384 seeds and 1,001 free-for-all combinations × 96 seeds (160,992 matches); a Python tuner brought all 13 competitive fighters to 48.8–51.1% overall win rates.",
-      cr4t: "Visuals & audio",
-      cr4d: " — Added a 640×360 pixel look with 32×32 sprites, English/Chinese UI, and self-made CC0 audio.",
-      at1t: "Team lead & UI",
-      at1d: " — Led a six-member team and built the UI framework and controller layer for a 29-class Java ATM app. It covers login, balance, withdrawal, transfer and transaction history.",
-      at2t: "Bug fixes",
-      at2d: " — Fixed duplicate BankDatabase instances and transfer-history bugs; contributed 39 commits.",
-      p5desc: "A 2D game prototype in Godot: a playable loop that runs from start to finishing the level.",
-      skillsLabel: "Skills",
-      skillProg: "Programming",
-      skillProgV: "C++, Java, Python, SQL, GDScript, HTML/CSS",
-      skillTools: "Tools",
-      skillToolsV: "Git, CMake, CTest, SDL2, raylib, Dear ImGui, Godot Engine, Visual Studio, VS Code",
-      skillSpoken: "Spoken",
-      skillSpokenV: "Cantonese (native), Mandarin (fluent), English (intermediate)",
+      title: "Projects — Parco Lee",
+      pageTitle: "Projects",
+      s1k: "playable in the browser",
+      s2k: "team project · Windows build",
+      s3k: "solo project · source only",
+      s4k: "source only",
+      p1desc: "Rock-paper-scissors against five predictors that learn your habits as you play. Pure counting, no neural nets: a fixed pattern gets read at about 99%, truly random players stay near 35%.",
+      p2desc: "A C++17 auto-battler with a C++ mod SDK and an in-game arena editor. Arenas, abilities and UI skins are data-driven, so new content ships without rebuilding the game.",
+      p3desc: "A solo two-orb auto-battler, internally codenamed OrbDuel. Zero gravity, no player input: the orbs fight on autopilot. Characters, skills and maps live in JSON folders, so new content needs no rebuild.",
+      p4desc: "A 2D game prototype in Godot: a playable loop that runs from start to finishing the level.",
       tagCount: "count-based",
       tagMod: "mod SDK",
       tagJson: "JSON content",
@@ -830,55 +542,16 @@
       source: "Source"
     },
     zh: {
-      title: "專案與履歷 — Parco Lee",
-      introKicker: "網絡安全理學士 · 香港城市大學",
-      introAlias: "LEE Pak Ho (Parco)",
-      contactPlace: "香港",
-      summary: "香港城市大學網絡安全學生，持有香港專上學院（HKCC）資訊科技副學士學位（CGPA 3.71，院長嘉許名單）。以 C++ 開發專案，並用數據驗證：其中一個專案跑了 160,992 場對戰，檢驗遊戲是否公平。",
-      eduLabel: "教育",
-      edu1school: "香港城市大學",
-      edu1degree: "網絡安全理學士",
-      edu1date: "2026 – 現在",
-      edu2school: "香港專上學院（PolyU SPEED）",
-      edu2degree: "資訊科技副學士",
-      edu2f1: "CGPA 3.71 / 4.0；院長嘉許名單，2025/26 學年第一學期（學期 GPA 4.24）。",
-      edu2f2: "修讀科目：離散結構、物件導向程式設計、電腦組織、邏輯設計、資料庫系統、電腦程式設計。",
-      projLabel: "精選專案",
-      s1k: "個人專案 · 2026 · 瀏覽器內可玩",
-      s2k: "CS2310 六人團隊 · 貢獻最多（47 個 commit）· 2026 年 11 月",
-      s3k: "個人專案 · 2026 年 11–12 月",
-      s4k: "SEHH2242 組長 · 六人團隊 · 2025",
-      s5k: "只有原始碼",
-      ry1t: "五個模型",
-      ry1d: " — 頻率、一階與二階 Markov、勝負反應模型會讀取每位玩家的 57 個計數；第五個是純出石頭的基準線。遊戲會反制目前領先的模型，不用神經網絡，也不需訓練。",
-      ry2t: "結果",
-      ry2d: " — 每種玩家類型測試超過 300 回合：對固定石頭剪刀布循環，最佳模型得 298/300（99%）；對「贏了就重複」得 292/300（97%）；對隨機出拳得 106/300（35%）。差距在玩家，不在模型。",
-      ry3t: "測試",
-      ry3d: " — 把計數、存檔與排行榜放在不依賴 raylib 的 core。命令列測試約 2 秒跑完，毋須視窗或 GPU；曾從原始碼重建 raylib，修正一個被報成 OpenGL 錯誤的 DirectInput 錯誤。",
-      od1t: "團隊成果",
-      od1d: " — 共同打造 C++17 物理自動對戰遊戲，以及用來製作競技場與 mod 的工作坊。團隊發布 v0.3.0，包含 C++ mod SDK、遊戲內建競技場編輯器、10 個 CTest 目標，以及 28,672 場對戰的平衡報告。",
-      od2t: "我的工作",
-      od2d: " — 實作戰鬥與技能機制（蓄力衝刺、穿透、重力井）、以資料檔驅動的地圖區域、JSON 內容檢查，以及音效。",
-      cr1t: "數據驅動角色",
-      cr1d: " — 15 個角色、40 個技能與 3 張地圖以 JSON 和 PNG 檔案存放在 content/。新增角色毋須重新編譯，驗證器會在啟動前攔下損壞的內容。",
-      cr2t: "物理",
-      cr2d: " — 以固定 120 Hz 步長編寫無重力圓形物理。任何一場對戰都可由 seed 重播；九種競技場機關沿用同一內容格式，兩顆球自己對戰。",
-      cr3t: "量化平衡",
-      cr3d: " — 建立無圖像的 headless runner：169 組 1v1 對陣 × 384 個 seed，以及 1,001 種混戰組合 × 96 個 seed（共 160,992 場對戰）；Python 調參工具把全部 13 位競技角色的總勝率調到 48.8–51.1%。",
-      cr4t: "畫面與音效",
-      cr4d: " — 加入 640×360 像素風格、32×32 sprite、英文／中文介面，以及自製的 CC0 音效。",
-      at1t: "組長與介面",
-      at1d: " — 帶領六人團隊，為一個 29 個類別的 Java ATM 程式建立 UI 框架與控制器層。功能涵蓋登入、餘額、提款、轉帳與交易紀錄。",
-      at2t: "修正錯誤",
-      at2d: " — 修正重複建立 BankDatabase 實例與轉帳紀錄的錯誤；貢獻 39 個 commit。",
-      p5desc: "Godot 做的 2D 遊戲原型：從開局到通關是一條完整可玩的流程。",
-      skillsLabel: "技能",
-      skillProg: "程式語言",
-      skillProgV: "C++, Java, Python, SQL, GDScript, HTML/CSS",
-      skillTools: "工具",
-      skillToolsV: "Git, CMake, CTest, SDL2, raylib, Dear ImGui, Godot Engine, Visual Studio, VS Code",
-      skillSpoken: "語言",
-      skillSpokenV: "粵語（母語）、普通話（流利）、英語（中等）",
+      title: "專案 — Parco Lee",
+      pageTitle: "專案",
+      s1k: "瀏覽器內可玩",
+      s2k: "團隊專案 · Windows 下載",
+      s3k: "個人專案 · 只有原始碼",
+      s4k: "只有原始碼",
+      p1desc: "和五個統計模型玩石頭剪刀布，邊玩邊學你的出拳習慣。全靠計數表，沒有神經網絡：固定套路會被讀到約 99%，真隨機的人停在 35% 上下。",
+      p2desc: "用 C++17 寫的自動對戰遊戲，附 C++ mod SDK 和內建競技場編輯器。場景、技能、介面皮膚全部數據驅動，加內容不用重新編譯。",
+      p3desc: "個人製作的雙球自動對戰遊戲，內部代號 OrbDuel。無重力、無玩家輸入，兩顆球自己對打；角色、技能和地圖放在 JSON 資料夾，加內容不用重新編譯。",
+      p4desc: "Godot 做的 2D 遊戲原型：從開局到通關是一條完整可玩的流程。",
       tagCount: "計數模型",
       tagMod: "模組 SDK",
       tagJson: "JSON 內容",
