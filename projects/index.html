@@ -172,6 +172,27 @@
     font-size: clamp(.97rem, 1.1vw, 1.07rem);
     line-height: 1.72;
   }
+  .project__facts {
+    display: grid;
+    gap: 5px;
+    max-width: 74ch;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--body);
+    font-size: clamp(.92rem, 1vw, .98rem);
+    line-height: 1.62;
+  }
+  .project__facts li { position: relative; padding-left: 18px; }
+  .project__facts li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .78em;
+    width: 6px;
+    height: 1px;
+    background: var(--amber);
+  }
   .tags {
     display: flex;
     flex-wrap: wrap;
@@ -434,6 +455,11 @@
         </div>
         <h2 class="project__title">Read You Like a Book</h2>
         <p class="project__desc" data-i18n="p1desc">Rock-paper-scissors against five predictors that learn your habits as you play. Pure counting, no neural nets: a fixed pattern gets read at about 99%, truly random players stay near 35%.</p>
+        <ul class="project__facts">
+          <li data-i18n="f1a">Five models read 57 counters per player.</li>
+          <li data-i18n="f1b">Over 300 test rounds per player type: 298/300 on a fixed cycle, 292/300 on “win and repeat”, 106/300 on random play.</li>
+          <li data-i18n="f1c">Counting, saves and the leaderboard live in a core without raylib; a console test runs in about 2 s with no window or GPU.</li>
+        </ul>
         <ul class="tags">
           <li>C++</li>
           <li>raylib</li>
@@ -454,6 +480,11 @@
         </div>
         <h2 class="project__title">OrbDuel</h2>
         <p class="project__desc" data-i18n="p2desc">A C++17 auto-battler with a C++ mod SDK and an in-game arena editor. Arenas, abilities and UI skins are data-driven, so new content ships without rebuilding the game.</p>
+        <ul class="project__facts">
+          <li data-i18n="f2a">CS2310 team of 6 · top contributor (47 commits).</li>
+          <li data-i18n="f2b">v0.3.0 shipped with 10 CTest targets and a 28,672-match balance report.</li>
+          <li data-i18n="f2c">My work: charged dash, pierce, gravity well, data-driven map zones, JSON content checks and sound effects.</li>
+        </ul>
         <ul class="tags">
           <li>C++17</li>
           <li>SDL2</li>
@@ -474,6 +505,12 @@
         </div>
         <h2 class="project__title">Cricket-fighting</h2>
         <p class="project__desc" data-i18n="p3desc">A solo two-orb auto-battler, internally codenamed OrbDuel. Zero gravity, no player input: the orbs fight on autopilot. Characters, skills and maps live in JSON folders, so new content needs no rebuild.</p>
+        <ul class="project__facts">
+          <li data-i18n="f3a">15 characters · 40 skills · 3 maps.</li>
+          <li data-i18n="f3b">Fixed 120 Hz zero-gravity physics; any match can be replayed from its seed; nine arena hazards share the content format.</li>
+          <li data-i18n="f3c">Headless runner: 169 1v1 matchups × 384 seeds plus 1,001 free-for-all combinations × 96 seeds = 160,992 matches; a Python tuner brought all 13 competitive fighters to 48.8–51.1% overall win rates.</li>
+          <li data-i18n="f3d">640×360 pixel look · 32×32 sprites · English/Chinese UI · self-made CC0 audio.</li>
+        </ul>
         <ul class="tags">
           <li>C++17</li>
           <li>SDL2</li>
@@ -533,6 +570,16 @@
       p1desc: "Rock-paper-scissors against five predictors that learn your habits as you play. Pure counting, no neural nets: a fixed pattern gets read at about 99%, truly random players stay near 35%.",
       p2desc: "A C++17 auto-battler with a C++ mod SDK and an in-game arena editor. Arenas, abilities and UI skins are data-driven, so new content ships without rebuilding the game.",
       p3desc: "A solo two-orb auto-battler, internally codenamed OrbDuel. Zero gravity, no player input: the orbs fight on autopilot. Characters, skills and maps live in JSON folders, so new content needs no rebuild.",
+      f1a: "Five models read 57 counters per player.",
+      f1b: "Over 300 test rounds per player type: 298/300 on a fixed cycle, 292/300 on “win and repeat”, 106/300 on random play.",
+      f1c: "Counting, saves and the leaderboard live in a core without raylib; a console test runs in about 2 s with no window or GPU.",
+      f2a: "CS2310 team of 6 · top contributor (47 commits).",
+      f2b: "v0.3.0 shipped with 10 CTest targets and a 28,672-match balance report.",
+      f2c: "My work: charged dash, pierce, gravity well, data-driven map zones, JSON content checks and sound effects.",
+      f3a: "15 characters · 40 skills · 3 maps.",
+      f3b: "Fixed 120 Hz zero-gravity physics; any match can be replayed from its seed; nine arena hazards share the content format.",
+      f3c: "Headless runner: 169 1v1 matchups × 384 seeds plus 1,001 free-for-all combinations × 96 seeds = 160,992 matches; a Python tuner brought all 13 competitive fighters to 48.8–51.1% overall win rates.",
+      f3d: "640×360 pixel look · 32×32 sprites · English/Chinese UI · self-made CC0 audio.",
       p4desc: "A 2D game prototype in Godot: a playable loop that runs from start to finishing the level.",
       tagCount: "count-based",
       tagMod: "mod SDK",
@@ -551,6 +598,16 @@
       p1desc: "和五個統計模型玩石頭剪刀布，邊玩邊學你的出拳習慣。全靠計數表，沒有神經網絡：固定套路會被讀到約 99%，真隨機的人停在 35% 上下。",
       p2desc: "用 C++17 寫的自動對戰遊戲，附 C++ mod SDK 和內建競技場編輯器。場景、技能、介面皮膚全部數據驅動，加內容不用重新編譯。",
       p3desc: "個人製作的雙球自動對戰遊戲，內部代號 OrbDuel。無重力、無玩家輸入，兩顆球自己對打；角色、技能和地圖放在 JSON 資料夾，加內容不用重新編譯。",
+      f1a: "五個模型會讀取每位玩家的 57 個計數。",
+      f1b: "每種玩家類型測試超過 300 回合：固定循環 298/300、「贏了就重複」292/300、隨機出拳 106/300。",
+      f1c: "計數、存檔與排行榜放在不依賴 raylib 的 core；命令列測試約 2 秒跑完，毋須視窗或 GPU。",
+      f2a: "CS2310 六人團隊 · 貢獻最多（47 個 commit）。",
+      f2b: "v0.3.0 包含 10 個 CTest 目標，以及 28,672 場對戰的平衡報告。",
+      f2c: "我的工作：蓄力衝刺、穿透、重力井、以資料檔驅動的地圖區域、JSON 內容檢查與音效。",
+      f3a: "15 個角色 · 40 個技能 · 3 張地圖。",
+      f3b: "固定 120 Hz 的無重力物理；任何一場對戰都可由 seed 重播；九種競技場機關沿用同一內容格式。",
+      f3c: "Headless runner：169 個 1v1 對陣 × 384 個 seed，加上 1,001 種混戰組合 × 96 個 seed = 160,992 場對戰；Python 調參工具把全部 13 位競技角色的總勝率調到 48.8–51.1%。",
+      f3d: "640×360 像素風格 · 32×32 sprite · 英文／中文介面 · 自製的 CC0 音效。",
       p4desc: "Godot 做的 2D 遊戲原型：從開局到通關是一條完整可玩的流程。",
       tagCount: "計數模型",
       tagMod: "模組 SDK",
